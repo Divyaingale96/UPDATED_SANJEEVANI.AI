@@ -14,17 +14,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-// Navigation function
-function navigateTo(page) {
-    window.location.href = page;
-}
+function navigateTo(page) { window.location.href = page; }
 
-// Auth modal functions
 function toggleAuth() {
     const modal = document.getElementById('auth-modal');
-    if (modal) {
-        modal.classList.toggle('hidden');
-    }
+    if (modal) modal.classList.toggle('hidden');
 }
 
 function switchAuth() {
@@ -37,21 +31,12 @@ function switchAuth() {
 }
 
 function handleAuth(type) {
-    if (type === 'login') {
-        // Handle login logic
-        console.log('Login attempted');
-        toggleAuth();
-    } else if (type === 'register') {
-        // Handle registration logic
-        console.log('Registration attempted');
-        toggleAuth();
-    }
+    console.log(`${type === 'login' ? 'Login' : 'Registration'} attempted`);
+    toggleAuth();
 }
 
-// Store analysis data for report download
 let currentAnalysisData = null;
 
-// File upload handler
 function handleFileUpload(event) {
     const file = event.target.files[0];
     const fileName = document.getElementById('file-name');
@@ -59,75 +44,59 @@ function handleFileUpload(event) {
     if (file) {
         fileName.textContent = file.name;
         fileName.classList.remove('text-gray-400');
-        fileName.classList.add('text-teal-400', 'font-medium');
-        
-        // Here you would typically parse the file and extract data
-        // For now, we'll just show the file name
-        console.log('File uploaded:', file.name);
-        
-        // You can add file parsing logic here (e.g., using Papa Parse for CSV)
+        fileName.classList.add('text-blue-400', 'font-medium');
     } else {
         fileName.textContent = 'Choose file or drag & drop';
-        fileName.classList.remove('text-teal-400', 'font-medium');
+        fileName.classList.remove('text-blue-400', 'font-medium');
         fileName.classList.add('text-gray-400');
     }
     
-    // Reinitialize icons
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
+    if (typeof lucide !== 'undefined') lucide.createIcons();
 }
 
-// Generate care and precautions based on analysis
 function generateCarePrecautions(score, disease, status) {
     const careSection = document.getElementById('care-precautions-section');
     const careContent = document.getElementById('care-content');
     
     if (!careSection || !careContent) return;
     
-    let precautions = [];
-    
-    // General precautions based on disease type
     const diseasePrecautions = {
         'Cardiovascular': [
-            { icon: 'heart-pulse', color: 'text-red-400', title: 'Heart Health', desc: 'Monitor heart rate regularly. Avoid excessive physical exertion. Maintain a low-sodium diet.' },
-            { icon: 'activity', color: 'text-orange-400', title: 'Blood Pressure Monitoring', desc: 'Check blood pressure twice daily. Keep a log of readings. Report any sudden changes.' },
-            { icon: 'utensils-crossed', color: 'text-green-400', title: 'Dietary Guidelines', desc: 'Follow a heart-healthy diet rich in fruits, vegetables, and whole grains. Limit saturated fats.' }
+            { icon: 'heart-pulse', color: 'text-red-400', title: 'Heart Health', desc: 'Monitor heart rate regularly. Avoid excessive physical exertion.' },
+            { icon: 'activity', color: 'text-orange-400', title: 'Blood Pressure Monitoring', desc: 'Check blood pressure twice daily. Keep a log of readings.' },
+            { icon: 'utensils-crossed', color: 'text-green-400', title: 'Dietary Guidelines', desc: 'Follow a heart-healthy diet rich in fruits and vegetables.' }
         ],
         'Diabetes': [
-            { icon: 'syringe', color: 'text-blue-400', title: 'Blood Sugar Management', desc: 'Monitor blood glucose levels as prescribed. Take medications on schedule. Keep emergency glucose supplies.' },
-            { icon: 'footprints', color: 'text-purple-400', title: 'Foot Care', desc: 'Inspect feet daily for cuts, blisters, or sores. Wear comfortable, well-fitting shoes. Maintain good hygiene.' },
-            { icon: 'apple', color: 'text-green-400', title: 'Nutrition Plan', desc: 'Follow a balanced meal plan. Monitor carbohydrate intake. Stay hydrated with water.' }
+            { icon: 'syringe', color: 'text-blue-400', title: 'Blood Sugar Management', desc: 'Monitor blood glucose levels as prescribed. Take medications on schedule.' },
+            { icon: 'footprints', color: 'text-purple-400', title: 'Foot Care', desc: 'Inspect feet daily for cuts, blisters, or sores. Maintain good hygiene.' },
+            { icon: 'apple', color: 'text-green-400', title: 'Nutrition Plan', desc: 'Follow a balanced meal plan. Monitor carbohydrate intake.' }
         ],
         'Respiratory': [
-            { icon: 'wind', color: 'text-cyan-400', title: 'Air Quality', desc: 'Avoid smoke, dust, and pollutants. Use air purifiers if needed. Keep windows closed during high pollution days.' },
-            { icon: 'lungs', color: 'text-teal-400', title: 'Breathing Exercises', desc: 'Practice deep breathing exercises daily. Use prescribed inhalers correctly. Monitor oxygen levels if recommended.' },
-            { icon: 'shield-check', color: 'text-yellow-400', title: 'Infection Prevention', desc: 'Get annual flu and pneumonia vaccines. Wash hands frequently. Avoid crowded places during flu season.' }
+            { icon: 'wind', color: 'text-cyan-400', title: 'Air Quality', desc: 'Avoid smoke, dust, and pollutants. Use air purifiers if needed.' },
+            { icon: 'lungs', color: 'text-blue-400', title: 'Breathing Exercises', desc: 'Practice deep breathing exercises daily. Use prescribed inhalers correctly.' },
+            { icon: 'shield-check', color: 'text-yellow-400', title: 'Infection Prevention', desc: 'Get annual vaccines. Wash hands frequently. Avoid crowded places.' }
         ],
         'Renal': [
-            { icon: 'droplet', color: 'text-blue-400', title: 'Fluid Management', desc: 'Monitor fluid intake as per doctor\'s recommendation. Track daily weight. Report swelling or fluid retention.' },
-            { icon: 'scale', color: 'text-purple-400', title: 'Dietary Restrictions', desc: 'Limit protein, sodium, potassium, and phosphorus as advised. Follow renal diet plan strictly.' },
-            { icon: 'pill', color: 'text-orange-400', title: 'Medication Compliance', desc: 'Take all medications as prescribed. Avoid NSAIDs unless approved by doctor. Regular lab tests are essential.' }
+            { icon: 'droplet', color: 'text-blue-400', title: 'Fluid Management', desc: 'Monitor fluid intake. Track daily weight. Report swelling.' },
+            { icon: 'scale', color: 'text-purple-400', title: 'Dietary Restrictions', desc: 'Limit protein, sodium, potassium, and phosphorus as advised.' },
+            { icon: 'pill', color: 'text-orange-400', title: 'Medication Compliance', desc: 'Take medications as prescribed. Avoid NSAIDs unless approved.' }
         ]
     };
     
-    // Get disease-specific precautions
-    precautions = diseasePrecautions[disease] || diseasePrecautions['Cardiovascular'];
+    let precautions = diseasePrecautions[disease] || diseasePrecautions['Cardiovascular'];
     
-    // Add risk-level specific precautions
     if (score > 50) {
         precautions.push(
-            { icon: 'calendar-check', color: 'text-teal-400', title: 'Regular Follow-ups', desc: 'Schedule appointments every 2-4 weeks. Don\'t skip check-ups. Keep all medical appointments.' },
-            { icon: 'phone-call', color: 'text-red-400', title: 'Emergency Contacts', desc: 'Keep emergency numbers handy. Inform family members about your condition. Know when to seek immediate care.' }
+            { icon: 'calendar-check', color: 'text-blue-400', title: 'Regular Follow-ups', desc: 'Schedule appointments every 2-4 weeks. Keep all medical appointments.' },
+            { icon: 'phone-call', color: 'text-red-400', title: 'Emergency Contacts', desc: 'Keep emergency numbers handy. Know when to seek immediate care.' }
         );
     } else {
         precautions.push(
-            { icon: 'calendar-check', color: 'text-teal-400', title: 'Regular Follow-ups', desc: 'Schedule routine check-ups every 3-6 months. Maintain regular contact with healthcare provider.' },
-            { icon: 'shield-check', color: 'text-green-400', title: 'Preventive Care', desc: 'Continue current treatment plan. Stay active within recommended limits. Maintain healthy lifestyle habits.' }
+            { icon: 'calendar-check', color: 'text-blue-400', title: 'Regular Follow-ups', desc: 'Schedule routine check-ups every 3-6 months. Maintain contact with provider.' },
+            { icon: 'shield-check', color: 'text-green-400', title: 'Preventive Care', desc: 'Continue treatment plan. Stay active within recommended limits.' }
         );
     }
     
-    // Generate HTML for precautions
     careContent.innerHTML = precautions.map(prec => `
         <div class="p-4 bg-white/5 rounded-2xl border border-white/10">
             <div class="flex items-start gap-3">
@@ -140,35 +109,18 @@ function generateCarePrecautions(score, disease, status) {
         </div>
     `).join('');
     
-    // Show care section
     careSection.classList.remove('hidden');
-    
-    // Reinitialize icons
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
+    if (typeof lucide !== 'undefined') lucide.createIcons();
 }
 
-// Download report function
 function downloadReport() {
     if (!currentAnalysisData) {
         alert('No analysis data available. Please run analysis first.');
         return;
     }
     
-    const {
-        score,
-        status,
-        disease,
-        age,
-        gender,
-        bp,
-        bmi,
-        admissionStatus,
-        timestamp
-    } = currentAnalysisData;
+    const { score, status, disease, age, gender, bp, bmi, admissionStatus, timestamp } = currentAnalysisData;
     
-    // Create report content
     const reportContent = `
 CLINICAL RISK ASSESSMENT REPORT
 Sanjeevani Healthcare Analytics Platform
@@ -193,37 +145,10 @@ CLINICAL RISK ASSESSMENT
 Risk Score: ${score}%
 Status: ${status}
 
-AI INSIGHT
-───────────────────────────────────────────────────────────
-Patient displays ${status.toLowerCase()} metrics based on recent dataset inputs.
-
-RECOMMENDATION
-───────────────────────────────────────────────────────────
-${score > 50 
-    ? "Immediate physician notification recommended. Monitor vitals every 30 minutes. Follow-up within 24-48 hours."
-    : "Continue standard post-discharge protocol. Next check-up in 7 days. Maintain current treatment plan."
-}
-
-CARE & PRECAUTIONS
-───────────────────────────────────────────────────────────
-${generateCarePrecautionsText(disease, score)}
-
-═══════════════════════════════════════════════════════════
-
-IMPORTANT NOTES
-───────────────────────────────────────────────────────────
-• This report is generated by AI and should be reviewed by a qualified healthcare professional.
-• In case of emergency, contact your healthcare provider immediately.
-• Do not make medical decisions based solely on this report.
-• Keep this report for your medical records.
-
-For questions or concerns, contact your healthcare provider.
-
 ═══════════════════════════════════════════════════════════
 Report ID: ${Date.now()}
     `.trim();
     
-    // Create blob and download
     const blob = new Blob([reportContent], { type: 'text/plain' });
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -235,78 +160,21 @@ Report ID: ${Date.now()}
     window.URL.revokeObjectURL(url);
 }
 
-// Generate care precautions text for report
-function generateCarePrecautionsText(disease, score) {
-    const careTexts = {
-        'Cardiovascular': [
-            '• Monitor heart rate regularly and avoid excessive physical exertion',
-            '• Check blood pressure twice daily and maintain a log',
-            '• Follow a heart-healthy diet rich in fruits, vegetables, and whole grains',
-            '• Limit sodium and saturated fat intake',
-            '• Take medications as prescribed and report any side effects'
-        ],
-        'Diabetes': [
-            '• Monitor blood glucose levels as prescribed by your healthcare provider',
-            '• Take medications on schedule and keep emergency glucose supplies',
-            '• Inspect feet daily for cuts, blisters, or sores',
-            '• Follow a balanced meal plan and monitor carbohydrate intake',
-            '• Stay hydrated and maintain regular exercise routine'
-        ],
-        'Respiratory': [
-            '• Avoid smoke, dust, and pollutants; use air purifiers if needed',
-            '• Practice deep breathing exercises daily',
-            '• Use prescribed inhalers correctly and monitor oxygen levels',
-            '• Get annual flu and pneumonia vaccines',
-            '• Avoid crowded places during flu season'
-        ],
-        'Renal': [
-            '• Monitor fluid intake as per doctor\'s recommendation',
-            '• Track daily weight and report swelling or fluid retention',
-            '• Limit protein, sodium, potassium, and phosphorus as advised',
-            '• Take all medications as prescribed',
-            '• Attend regular lab tests and follow-up appointments'
-        ],
-        'General Vitals Assessment': [
-            '• Monitor vitals daily as per the given recommendations.',
-            '• Maintain a balanced diet and manage stress levels.',
-            '• Adhere to any newly prescribed medications.'
-        ]
-    };
-    
-    const precautions = careTexts[disease] || careTexts['Cardiovascular'];
-    
-    if (score > 50) {
-        precautions.push('• Schedule appointments every 2-4 weeks');
-        precautions.push('• Keep emergency numbers handy and know when to seek immediate care');
-    } else {
-        precautions.push('• Schedule routine check-ups every 3-6 months');
-        precautions.push('• Maintain healthy lifestyle habits and stay active within recommended limits');
-    }
-    
-    return precautions.join('\n');
-}
-
-
-// --- NEW BMI CALCULATOR LOGIC ---
 function calculateBMI() {
     const heightCm = parseFloat(document.getElementById('calc-height').value);
     const weightKg = parseFloat(document.getElementById('calc-weight').value);
     const bmiInput = document.getElementById('computed-bmi');
     
     if (heightCm > 0 && weightKg > 0) {
-        const heightMeters = heightCm / 100;
-        const bmi = (weightKg / (heightMeters * heightMeters)).toFixed(1);
+        const bmi = (weightKg / Math.pow(heightCm / 100, 2)).toFixed(1);
         bmiInput.value = bmi;
-        
-        // Brief visual feedback
-        bmiInput.classList.add('shadow-[0_0_15px_rgba(45,212,191,0.5)]');
-        setTimeout(() => bmiInput.classList.remove('shadow-[0_0_15px_rgba(45,212,191,0.5)]'), 1000);
+        bmiInput.classList.add('shadow-[0_0_15px_rgba(96,165,250,0.5)]');
+        setTimeout(() => bmiInput.classList.remove('shadow-[0_0_15px_rgba(96,165,250,0.5)]'), 1000);
     } else {
         alert("Please enter valid height and weight values.");
     }
 }
 
-// --- UPDATED ANALYSIS FUNCTION ---
 function runAnalysis() {
     const btn = document.getElementById('analyze-btn');
     const res = document.getElementById('result-box');
@@ -316,7 +184,6 @@ function runAnalysis() {
 
     if (!btn || !res) return;
 
-    // Get New Form Values
     const sysBp = parseInt(document.getElementById('sys-bp').value) || 0;
     const diaBp = parseInt(document.getElementById('dia-bp').value) || 0;
     const chol = parseInt(document.getElementById('cholesterol').value) || 0;
@@ -325,21 +192,18 @@ function runAnalysis() {
     const hypertension = document.getElementById('hypertension') ? document.getElementById('hypertension').value : 'No';
     const age = document.getElementById('patient-age') ? document.getElementById('patient-age').value : 'N/A';
     const gender = document.getElementById('patient-gender') ? document.getElementById('patient-gender').value : 'N/A';
+    const patientName = document.getElementById('patient-name') ? document.getElementById('patient-name').value : 'Unknown Patient';
 
     btn.innerHTML = `Synthesizing Data... <i data-lucide="refresh-cw" class="w-5 h-5 animate-spin"></i>`;
     if (typeof lucide !== 'undefined') lucide.createIcons();
 
-    // Hide everything initially
     if (suggestionsBox) suggestionsBox.classList.add('hidden');
     if (careSection) careSection.classList.add('hidden');
     if (downloadBtn) downloadBtn.classList.add('hidden');
 
     setTimeout(() => {
-        let riskFactors = [];
-        let recommendations = [];
-        let score = 15; // Base minimum risk score
+        let riskFactors = [], recommendations = [], score = 15;
 
-        // Mock Logic Based on Thresholds
         if (sysBp > 140 || diaBp > 90) {
             riskFactors.push(`Elevated Blood Pressure: ${sysBp}/${diaBp} mmHg`);
             recommendations.push("Monitor BP daily. Restrict sodium intake and avoid stress.");
@@ -357,7 +221,6 @@ function runAnalysis() {
         }
         if (diabetes === "Yes") {
             riskFactors.push("Existing Diabetes history");
-            recommendations.push("Strictly monitor blood glucose levels post-discharge.");
             score += 10;
         }
         if (hypertension === "Yes") {
@@ -365,12 +228,25 @@ function runAnalysis() {
             score += 10;
         }
 
-        // Cap maximum score to 98%
-        if (score > 98) score = 98;
-
+        score = Math.min(score, 98);
         let isHighRisk = score >= 60;
         let status = isHighRisk ? "High Risk" : "Stable";
-        let color = isHighRisk ? "text-red-400" : "text-teal-400";
+        let color = isHighRisk ? "text-red-400" : "text-blue-400";
+
+        const newPatient = {
+            id: Date.now().toString(),
+            name: patientName || 'Unknown Patient',
+            age: age,
+            disease: 'General Assessment',
+            risk: score,
+            hr: 75, 
+            bp: `${sysBp}/${diaBp}`,
+            bmi: bmi
+        };
+
+        let savedPatients = JSON.parse(localStorage.getItem('sanjeevani_patients')) || [];
+        savedPatients.unshift(newPatient);
+        localStorage.setItem('sanjeevani_patients', JSON.stringify(savedPatients));
 
         res.innerHTML = `
             <div class="animate-in fade-in duration-500 w-full">
@@ -385,129 +261,80 @@ function runAnalysis() {
             </div>
         `;
 
-        // Store analysis data for download 
-        currentAnalysisData = {
-            score, 
-            status, 
-            age, 
-            gender, 
-            bp: `${sysBp}/${diaBp}`, 
-            bmi, 
-            disease: "General Vitals Assessment", 
-            admissionStatus: "N/A", 
-            timestamp: new Date().toLocaleString()
-        };
+        currentAnalysisData = { score, status, age, gender, bp: `${sysBp}/${diaBp}`, bmi, disease: "General Vitals Assessment", admissionStatus: "N/A", timestamp: new Date().toLocaleString() };
 
-        // Populate High-Risk dynamic content
         if (isHighRisk && suggestionsBox) {
-            const causesList = document.getElementById('dynamic-causes');
-            const recsList = document.getElementById('dynamic-recommendations');
-            
-            if (causesList) {
-                causesList.innerHTML = riskFactors.length > 0 
-                    ? riskFactors.map(f => `<li>${f}</li>`).join('')
-                    : `<li>Multiple interacting clinical factors elevated.</li>`;
-            }
-            if (recsList) {
-                recsList.innerHTML = recommendations.length > 0
-                    ? recommendations.map(r => `<li>${r}</li>`).join('')
-                    : `<li>Consult a healthcare professional immediately.</li>`;
-            }
+            document.getElementById('dynamic-causes').innerHTML = riskFactors.length > 0 ? riskFactors.map(f => `<li>${f}</li>`).join('') : `<li>Multiple interacting clinical factors elevated.</li>`;
+            document.getElementById('dynamic-recommendations').innerHTML = recommendations.length > 0 ? recommendations.map(r => `<li>${r}</li>`).join('') : `<li>Consult a healthcare professional immediately.</li>`;
             suggestionsBox.classList.remove('hidden');
         } else if (careSection && !isHighRisk) {
-            // Re-use standard care section if stable
             generateCarePrecautions(score, "Cardiovascular", status);
         }
 
         if (downloadBtn) downloadBtn.classList.remove('hidden');
-
         btn.innerHTML = `Analyze & Generate Report <i data-lucide="file-text" class="w-5 h-5"></i>`;
         if (typeof lucide !== 'undefined') lucide.createIcons();
     }, 1500);
 }
 
-
-// Language dropdown functions
 function toggleLanguageMenu() {
     const menu = document.getElementById('language-menu');
-    if (menu) {
-        menu.classList.toggle('hidden');
-    }
+    if (menu) menu.classList.toggle('hidden');
 }
 
 function changeLanguage(langCode, langName) {
     const currentLang = document.getElementById('current-lang');
-    if (currentLang) {
-        currentLang.textContent = langName;
-    }
-    
-    // Close the dropdown
+    if (currentLang) currentLang.textContent = langName;
     const menu = document.getElementById('language-menu');
-    if (menu) {
-        menu.classList.add('hidden');
-    }
-    
-    // Store language preference
+    if (menu) menu.classList.add('hidden');
     localStorage.setItem('preferred-language', langCode);
-    
-    // Here you would implement actual translation logic
-    // For now, we'll just update the display
-    console.log('Language changed to:', langCode);
-    
-    // Reinitialize icons
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
 }
 
-// Close language menu when clicking outside
 document.addEventListener('click', function(event) {
     const langMenu = document.getElementById('language-menu');
     const langButton = event.target.closest('[onclick="toggleLanguageMenu()"]');
-    
-    if (langMenu && !langMenu.contains(event.target) && !langButton) {
-        langMenu.classList.add('hidden');
-    }
+    if (langMenu && !langMenu.contains(event.target) && !langButton) langMenu.classList.add('hidden');
 });
 
-// Load saved language preference on page load
-document.addEventListener('DOMContentLoaded', function() {
-    const savedLang = localStorage.getItem('preferred-language');
-    if (savedLang) {
-        const langMap = {
-            'en': 'English',
-            'hi': 'हिंदी',
-            'es': 'Español',
-            'fr': 'Français',
-            'de': 'Deutsch',
-            'zh': '中文'
-        };
-        const langName = langMap[savedLang] || 'English';
-        const currentLang = document.getElementById('current-lang');
-        if (currentLang) {
-            currentLang.textContent = langName;
-        }
-    }
-});
-
-// Dashboard functions
-function initChart() {
+function initChart(currentRisk = null) {
     const canvas = document.getElementById('dashboardChart');
     if (!canvas) return;
     
     const ctx = canvas.getContext('2d');
     if (window.myChart) window.myChart.destroy();
     
+    let chartData = [42, 35, 28, 15]; 
+    let isImproving = true;
+    
+    if (currentRisk !== null) {
+        let val1 = Math.min(100, Math.max(0, currentRisk + 12)); 
+        let val2 = Math.min(100, Math.max(0, currentRisk - 8));  
+        let val3 = Math.min(100, Math.max(0, currentRisk + 5));  
+        chartData = [val1, val2, val3, currentRisk];             
+        isImproving = chartData[0] > currentRisk;
+    }
+    
+    const badgeElement = document.querySelector('#dashboardChart').parentElement.querySelector('div.bg-green-500\\/10, div.bg-red-500\\/10');
+    if(badgeElement) {
+        if(isImproving) {
+            badgeElement.className = "bg-green-500/10 text-green-400 text-[12px] px-3 py-1 rounded-full font-bold border border-green-500/20";
+            badgeElement.textContent = "Improving";
+        } else {
+            badgeElement.className = "bg-red-500/10 text-red-400 text-[12px] px-3 py-1 rounded-full font-bold border border-red-500/20";
+            badgeElement.textContent = "Critical";
+        }
+    }
+
     if (typeof Chart !== 'undefined') {
         window.myChart = new Chart(ctx, {
             type: 'line',
             data: {
                 labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
                 datasets: [{
-                    label: 'Average Patient Risk Score',
-                    data: [42, 35, 28, 15],
-                    borderColor: '#2dd4bf',
-                    backgroundColor: 'rgba(45, 212, 191, 0.1)',
+                    label: 'Patient Risk Trend',
+                    data: chartData,
+                    borderColor: '#60A5FA',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
                     fill: true,
                     tension: 0.4
                 }]
@@ -515,43 +342,65 @@ function initChart() {
             options: {
                 responsive: true,
                 plugins: { legend: { display: false } },
-                scales: { y: { grid: { color: 'rgba(255,255,255,0.05)' } } }
+                scales: { y: { grid: { color: 'rgba(255,255,255,0.05)' }, min: 0, max: 100 } }
             }
         });
     }
 }
 
-function selectPatient(name, element) {
-    // Update patient selection
-    document.querySelectorAll('.patient-item').forEach(item => {
-        item.classList.remove('bg-white/5');
-    });
-    if (element) {
-        element.classList.add('bg-white/5');
-    }
-    
-    // Update dashboard metrics based on patient
-    const patients = {
-        'Sarah': { risk: 12, hr: 72, bp: '128/82', bmi: 24.5 },
-        'Michael': { risk: 45, hr: 85, bp: '145/95', bmi: 28.2 },
-        'Robert': { risk: 72, hr: 95, bp: '160/100', bmi: 30.1 }
-    };
-    
-    const patient = patients[name];
-    if (patient) {
-        const riskEl = document.getElementById('dash-risk');
-        if (riskEl) {
-            riskEl.textContent = patient.risk + '%';
-        }
-    }
-    
-    // Reinitialize chart
-    initChart();
-}
-
-// Initialize chart when dashboard page loads
 document.addEventListener('DOMContentLoaded', function() {
     if (document.getElementById('dashboardChart')) {
         initChart();
+        loadDashboardPatients();
     }
 });
+
+function loadDashboardPatients() {
+    const patientListContainer = document.querySelector('.lg\\:col-span-3 .space-y-2');
+    if (!patientListContainer) return;
+
+    const savedPatients = JSON.parse(localStorage.getItem('sanjeevani_patients')) || [];
+    
+    if (savedPatients.length > 0) {
+        patientListContainer.innerHTML = ''; 
+        
+        savedPatients.forEach((patient, index) => {
+            let riskColor = patient.risk >= 60 ? 'red' : (patient.risk >= 30 ? 'yellow' : 'blue');
+            
+            const patientHTML = `
+                <div class="patient-item p-4 rounded-2xl border border-white/5 cursor-pointer transition-all ${index === 0 ? 'bg-white/5' : ''}" onclick="selectSavedPatient('${patient.id}', this)">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="font-bold text-sm">${patient.name}</p>
+                            <p class="text-[10px] text-gray-500">Age ${patient.age} • ${patient.disease}</p>
+                        </div>
+                        <span class="bg-${riskColor}-500/20 text-${riskColor}-400 text-[10px] px-2 py-0.5 rounded-full font-bold border border-${riskColor}-500/30">${patient.risk}%</span>
+                    </div>
+                </div>
+            `;
+            patientListContainer.innerHTML += patientHTML;
+        });
+
+        selectSavedPatient(savedPatients[0].id, patientListContainer.firstElementChild);
+    }
+}
+
+function selectSavedPatient(id, element) {
+    document.querySelectorAll('.patient-item').forEach(item => item.classList.remove('bg-white/5'));
+    if (element) element.classList.add('bg-white/5');
+
+    const savedPatients = JSON.parse(localStorage.getItem('sanjeevani_patients')) || [];
+    const patient = savedPatients.find(p => p.id === id);
+
+    if (patient) {
+        const riskEl = document.getElementById('dash-risk');
+        const statValues = document.querySelectorAll('.text-2xl.font-black'); 
+        
+        if (riskEl) riskEl.textContent = patient.risk + '%';
+        if (statValues[1]) statValues[1].textContent = patient.hr + ' bpm';
+        if (statValues[2]) statValues[2].textContent = patient.bp;
+        if (statValues[3]) statValues[3].textContent = patient.bmi;
+        
+        initChart(patient.risk);
+    }
+}
